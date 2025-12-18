@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kosma Rogiński - Student socjologii z doświadczeniem w sprzedaży i obsłudze klienta. Szukam pracy dorywczej/weekendowej.">
+    <title>Kosma Rogiński | Student Socjologii & Specjalista ds. Obsługi Klienta</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy': {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            600: '#1e3a5f',
+                            700: '#192e4d',
+                            800: '#14243d',
+                            900: '#0f1a2d',
+                        }
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom animations & utilities */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gradient-to-br from-gray-50 via-white to-navy-50 antialiased">
+
+    <!-- ========================================
+         NAVIGATION - Sticky z glassmorphism
+    ======================================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-gray-200 transition-all duration-300" role="navigation" aria-label="Nawigacja główna">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo/Brand -->
+                <a href="#hero" class="font-serif text-2xl font-bold text-navy-800 hover:text-navy-600 transition-colors duration-200" aria-label="Strona główna">
+                    KR
+                </a>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex items-center space-x-8">
+                    <li>
+                        <a href="#o-mnie" class="text-gray-700 hover:text-navy-600 font-medium transition-colors duration-200 relative group">
+                            O mnie
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-navy-600 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#doswiadczenie" class="text-gray-700 hover:text-navy-600 font-medium transition-colors duration-200 relative group">
+                            Doświadczenie
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-navy-600 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#umiejetnosci" class="text-gray-700 hover:text-navy-600 font-medium transition-colors duration-200 relative group">
+                            Umiejętności
+                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-navy-600 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#kontakt" class="inline-flex items-center px-6 py-2.5 bg-navy-700 text-white font-semibold rounded-lg hover:bg-navy-800 transition-all duration-200 shadow-md hover:shadow-lg">
+                            Kontakt
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Otwórz menu" aria-expanded="false">
+                    <svg class="w-6 h-6 text-navy-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-6">
+                <ul class="space-y-4">
+                    <li><a href="#o-mnie" class="block text-gray-700 hover:text-navy-600 font-medium transition-colors">O mnie</a></li>
+                    <li><a href="#doswiadczenie" class="block text-gray-700 hover:text-navy-600 font-medium transition-colors">Doświadczenie</a></li>
+                    <li><a href="#umiejetnosci" class="block text-gray-700 hover:text-navy-600 font-medium transition-colors">Umiejętności</a></li>
+                    <li><a href="#kontakt" class="block text-center px-6 py-2.5 bg-navy-700 text-white font-semibold rounded-lg hover:bg-navy-800 transition-colors">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================
+         HERO SECTION - Główna sekcja powitalna
+    ======================================== -->
+    <header id="hero" class="relative pt-32 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-navy-100 rounded-full filter blur-3xl opacity-30 -z-10"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-100 rounded-full filter blur-3xl opacity-20 -z-10"></div>
+        
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center animate-fade-in-up">
+                <img src="Zrzut ekranu (1).png" class="text-center">
+                <!-- Eyebrow -->
+                <p class="text-navy-600 font-semibold tracking-wide uppercase text-sm mb-4">
+                    Student Socjologii | Specjalista Obsługi Klienta
+                </p>
+                
+                <!-- Main Heading -->
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-navy-900 mb-6 leading-tight">
+                    Kosma Rogiński
+                </h1>
+                
+                <!-- Subheading -->
+                <p class="text-xl sm:text-2xl text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    Łączę wiedzę akademicką z praktycznym doświadczeniem w sprzedaży i obsłudze klienta. 
+                    Szukam pracy dorywczej/weekendowej, gdzie mogę wykorzystać moje umiejętności interpersonalne.
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#kontakt" class="inline-flex items-center px-8 py-4 bg-navy-700 text-white font-semibold rounded-xl hover:bg-navy-800 transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-105 group">
+                        Porozmawiajmy
+                        <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="#doswiadczenie" class="inline-flex items-center px-8 py-4 bg-white text-navy-700 font-semibold rounded-xl border-2 border-navy-700 hover:bg-navy-50 transition-all duration-200 shadow-md hover:shadow-lg">
+                        Zobacz moje doświadczenie
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================
+         FEATURES GRID - Kluczowe cechy
+    ======================================== -->
+    <section id="o-mnie" class="py-20 px-4 sm:px-6 lg:px-8 bg-white" aria-labelledby="features-heading">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <h2 id="features-heading" class="font-serif text-4xl sm:text-5xl font-bold text-navy-900 mb-4">
+                    Dlaczego ja?
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Połączenie doświadczenia, pozytywnej energii i chęci rozwoju
+                </p>
+            </div>
+            
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                
+                <!-- Feature 1: Praktyczne podejście -->
+                <article class="group p-8 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-200 hover:border-navy-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 bg-navy-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-navy-600 transition-colors duration-300">
+                        <svg class="w-8 h-8 text-navy-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-3">
+                        Praktyczne podejście
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Doświadczenie w sprzedaży bezpośredniej i pracy zespołowej w międzynarodowym środowisku. Wiem, jak budować relacje z klientami.
+                    </p>
+                </article>
+                
+                <!-- Feature 2: Komunikacja -->
+                <article class="group p-8 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-200 hover:border-navy-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 bg-navy-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-navy-600 transition-colors duration-300">
+                        <svg class="w-8 h-8 text-navy-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-3">
+                        Komunikacja bez barier
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Angielski C1 + studia socjologiczne = umiejętność efektywnej komunikacji w każdej sytuacji. Rozumiem potrzeby różnych grup odbiorców.
+                    </p>
+                </article>
+                
+                <!-- Feature 3: Gotowość do wyzwań -->
+                <article class="group p-8 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-200 hover:border-navy-300 hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 bg-navy-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-navy-600 transition-colors duration-300">
+                        <svg class="w-8 h-8 text-navy-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-3">
+                        Energia i elastyczność
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Gotowość do pracy weekendowej i zmianowej. Pozytywne nastawienie i chęć uczenia się nowych rzeczy. 22 lata = świeże spojrzenie i motywacja.
+                    </p>
+                </article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         DOŚWIADCZENIE - Timeline
+    ======================================== -->
+    <section id="doswiadczenie" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-navy-50 to-white" aria-labelledby="experience-heading">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <h2 id="experience-heading" class="font-serif text-4xl sm:text-5xl font-bold text-navy-900 mb-4">
+                    Doświadczenie zawodowe
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Praktyczna wiedza z różnych środowisk pracy
+                </p>
+            </div>
+            
+            <!-- Experience Timeline -->
+            <div class="space-y-12">
+                
+                <!-- Experience Item 1 -->
+                <article class="relative pl-8 border-l-4 border-navy-600">
+                    <div class="absolute -left-3 top-0 w-6 h-6 bg-navy-600 rounded-full border-4 border-white"></div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex flex-wrap items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">
+                                    Sprzedawca na stoisku letnim
+                                </h3>
+                                <p class="text-navy-600 font-semibold text-lg">
+                                    Fundacja „Sprawni Inaczej" · Gdańsk
+                                </p>
+                            </div>
+                            <span class="inline-block px-4 py-2 bg-navy-100 text-navy-700 font-semibold rounded-full text-sm mt-2 sm:mt-0">
+                                Sezon letni
+                            </span>
+                        </div>
+                        
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-navy-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>Sprzedaż wyrobów ceramicznych i obsługa klientów indywidualnych</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-navy-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>Dbanie o ekspozycję produktów i estetykę stoiska</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+                
+                <!-- Experience Item 2 -->
+                <article class="relative pl-8 border-l-4 border-navy-600">
+                    <div class="absolute -left-3 top-0 w-6 h-6 bg-navy-600 rounded-full border-4 border-white"></div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        <div class="flex flex-wrap items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">
+                                    Pracownik serwisu sprzątającego
+                                </h3>
+                                <p class="text-navy-600 font-semibold text-lg">
+                                    O.K. Window Cleaning · Hedge End, Wielka Brytania
+                                </p>
+                            </div>
+                            <span class="inline-block px-4 py-2 bg-navy-100 text-navy-700 font-semibold rounded-full text-sm mt-2 sm:mt-0">
+                                Doświadczenie międzynarodowe
+                            </span>
+                        </div>
+                        
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-navy-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>Praca w zespole przy myciu okien w budynkach prywatnych i biurowych</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-navy-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>Dbałość o jakość usług i punktualność realizacji zleceń</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         EDUKACJA
+    ======================================== -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white" aria-labelledby="education-heading">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <h2 id="education-heading" class="font-serif text-4xl sm:text-5xl font-bold text-navy-900 mb-4">
+                    Edukacja
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Education Item 1 -->
+                <article class="bg-gradient-to-br from-navy-50 to-white p-8 rounded-xl border-2 border-navy-200 hover:border-navy-400 transition-colors duration-300">
+                    <div class="w-14 h-14 bg-navy-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">
+                        Uniwersytet Civitas
+                    </h3>
+                    <p class="text-navy-600 font-semibold mb-3">
+                        Licencjat: Socjologia
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        Specjalność: Marketing, reklama i nowe media
+                    </p>
+                    <p class="text-sm text-gray-500 font-medium">
+                        📅 10/2023 – obecnie (3. rok)
+                    </p>
+                </article>
+                
+                <!-- Education Item 2 -->
+                <article class="bg-gradient-to-br from-gray-50 to-white p-8 rounded-xl border-2 border-gray-200 hover:border-gray-300 transition-colors duration-300">
+                    <div class="w-14 h-14 bg-gray-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">
+                        Społeczne LO nr 17
+                    </h3>
+                    <p class="text-gray-600 font-semibold mb-3">
+                        Warszawa
+                    </p>
+                    <p class="text-gray-600 mb-3">
+                        Matura
+                    </p>
+                    <p class="text-sm text-gray-500 font-medium">
+                        📅 09/2019 – 06/2022
+                    </p>
+                </article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         UMIEJĘTNOŚCI - Skills Grid
+    ======================================== -->
+    <section id="umiejetnosci" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-navy-50 via-white to-gray-50" aria-labelledby="skills-heading">
+        <div class="max-w-6xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <h2 id="skills-heading" class="font-serif text-4xl sm:text-5xl font-bold text-navy-900 mb-4">
+                    Umiejętności
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Kompetencje, które mogę wnieść do Twojego zespołu
+                </p>
+            </div>
+            
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-200">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 bg-navy-100 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-lg">Obsługa klienta</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm">Doświadczenie w sprzedaży i budowaniu relacji z klientami</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-200">
+                    <div class="flex items-center mb-3">
+                        <div class="w-10 h-10 bg-navy-100 rounded-lg flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-lg">Język angielski C1</h3>
+                    </div>
+                    <p class="text-gray
